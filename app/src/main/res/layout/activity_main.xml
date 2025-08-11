@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!-- Чёрная полоса под вырез -->
+    <View
+        android:id="@+id/topPadding"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@color/black" />
+
+    <!-- Горизонтальный интерфейс (сдвинут вниз) -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_below="@id/topPadding"
+        android:gravity="center_vertical">
+        <!-- Остальное без изменений -->
+
+        <!-- Здоровье: иконка в белом круге -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Фиксированный белый круг с иконкой -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/zdorovie"
+                    android:scaleType="fitCenter"
+                    android:layout_gravity="center"
+                    android:contentDescription="Здоровье" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/healthText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- Разделитель 1 -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="32dp"
+            android:background="@color/white"
+            android:layout_marginHorizontal="8dp" />
+
+        <!-- Уничтожено: UN.png в белом круге -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Фиксированный белый круг с иконкой -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/btn_icon_background"
+                    android:layout_gravity="center" />
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/un"
+                    android:scaleType="fitCenter"
+                    android:layout_gravity="center"
+                    android:contentDescription="Уничтожено" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/scoreText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <!-- Разделитель 2 -->
+        <View
+            android:layout_width="1dp"
+            android:layout_height="32dp"
+            android:background="@color/white"
+            android:layout_marginHorizontal="8dp" />
+
+        <!-- Уровень -->
+        <TextView
+            android:id="@+id/levelText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/label_level"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:gravity="center" />
+    </LinearLayout>
+
+    <!-- Игровое поле -->
+    <com.example.airdefence.GameView
+        android:id="@+id/gameView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_above="@+id/controlsLayout"/>
+
+    <!-- Управление -->
+    <LinearLayout
+        android:id="@+id/controlsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <SeekBar
+            android:id="@+id/rotationSeekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:progress="180"
+            android:paddingVertical="8dp" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/fireButton"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:src="@drawable/pricel"
+                android:scaleType="fitCenter"
+                android:background="@drawable/btn_fire_background"
+                android:contentDescription="@string/button_fire"
+                android:padding="6dp" />
+        </FrameLayout>
+    </LinearLayout>
+</RelativeLayout>
